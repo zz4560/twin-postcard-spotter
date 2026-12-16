@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="album">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true"><span>✉</span></div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p>Spot the Difference · a seaside album</p>
+      </div>
+    </div>
+    <nav class="levels" id="levelTabs" aria-label="Postcard levels"></nav>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" title="Sound on/off (M)">♪ Sound</button>
+      <button id="helpBtn" class="icon-btn" title="How to play (?)">? Help</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="level-name">
+      <span class="postcard-no" id="postcardNo">Postcard 1 of 4</span>
+      <strong id="levelTitle">Harbour Morning</strong>
+    </div>
+    <div class="pill found-pill"><span>Found</span><strong id="foundCount">0 / 8</strong></div>
+    <div class="pill remaining-pill"><span>Still hiding</span><strong id="remainingCount">8 remaining</strong></div>
+    <div class="pill"><span>Time</span><strong id="timer">00:00</strong></div>
+    <div class="pill"><span>Mistakes</span><strong id="mistakes">0</strong></div>
+    <div class="pill score-pill"><span>Score</span><strong id="score">0</strong></div>
+  </section>
+
+  <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+  <main class="boards">
+    <figure class="postcard">
+      <div class="canvas-wrap" id="wrapLeft">
+        <canvas id="canvasLeft" width="800" height="560" tabindex="0" aria-label="Original postcard. Click a difference, or use arrow keys and Enter."></canvas>
+      </div>
+      <figcaption><span class="cap-badge">A</span> Original postcard <span class="cap-note">click either picture</span></figcaption>
+    </figure>
+    <div class="versus" aria-hidden="true">≈</div>
+    <figure class="postcard">
+      <div class="canvas-wrap" id="wrapRight">
+        <canvas id="canvasRight" width="800" height="560" tabindex="0" aria-label="Twin postcard. Click a difference."></canvas>
+      </div>
+      <figcaption><span class="cap-badge coral">B</span> Its twin <span class="cap-note">small changes hide here</span></figcaption>
+    </figure>
+  </main>
+
+  <section class="controls">
+    <button id="hintBtn" class="btn primary">✦ Hint <span id="hintsLeft">(3 left)</span></button>
+    <button id="restartBtn" class="btn">↺ Restart postcard</button>
+    <button id="nextBtn" class="btn">Next postcard →</button>
+    <p class="keys">Keys: <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>N</kbd> next · <kbd>1–4</kbd> level · <kbd>←↑↓→</kbd> + <kbd>Enter</kbd> guess · <kbd>M</kbd> mute</p>
+  </section>
+
+  <div id="toast" class="toast" role="status"></div>
+</div>
+
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="dialog" id="dialogBox"></div>
+</div>
+
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
